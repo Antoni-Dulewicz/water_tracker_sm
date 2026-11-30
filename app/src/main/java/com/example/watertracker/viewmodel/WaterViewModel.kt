@@ -33,6 +33,13 @@ class WaterViewModel(
             GlassSizes()
         )
 
+    val favoriteGlass = waterPreferences.favoriteGlass
+        .stateIn(
+            viewModelScope,
+            SharingStarted.WhileSubscribed(5000),
+            250
+        )
+
     private fun isToday(timestamp: Long): Boolean {
         val entryCalendar = Calendar.getInstance().apply {
             timeInMillis = timestamp
@@ -161,6 +168,14 @@ class WaterViewModel(
                     medium = medium,
                     large = large
                 )
+            }
+        }
+    }
+
+    fun updateFavoriteGlass(ml: Int) {
+        if (ml in 50..1500) {
+            viewModelScope.launch {
+                waterPreferences.saveFavoriteGlass(ml)
             }
         }
     }

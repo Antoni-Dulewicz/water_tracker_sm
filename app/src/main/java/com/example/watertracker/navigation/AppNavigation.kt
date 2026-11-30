@@ -15,6 +15,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.example.watertracker.ui.components.ShakeToAddWater
 import com.example.watertracker.ui.screens.HistoryScreen
 import com.example.watertracker.ui.screens.SettingsScreen
 import com.example.watertracker.ui.screens.TodayScreen
@@ -36,6 +37,10 @@ fun AppNavigation(
 
     val waterViewModel: WaterViewModel = viewModel(
         factory = factory
+    )
+
+    ShakeToAddWater(
+        waterViewModel = waterViewModel
     )
 
     val backStackEntry = navController.currentBackStackEntryAsState()

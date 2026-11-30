@@ -21,6 +21,15 @@ class WaterPreferences(
     private val largeGlassKey = intPreferencesKey("large_glass")
     private val dailyGoalKey = intPreferencesKey("daily_goal")
 
+    private val favouriteGlassKey = intPreferencesKey("favorite_glass")
+
+    val favoriteGlass: Flow<Int> =
+        context.dataStore.data.map { preferences -> preferences[favouriteGlassKey] ?: 250 }
+
+    suspend fun saveFavoriteGlass(ml: Int) {
+        context.dataStore.edit { preferences -> preferences[favouriteGlassKey] = ml }
+    }
+
     val glassSizes: Flow<GlassSizes> =
         context.dataStore.data.map { preferences ->
             GlassSizes(

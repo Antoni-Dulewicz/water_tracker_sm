@@ -3,7 +3,9 @@ package com.example.watertracker.ui.screens
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.WaterDrop
 import androidx.compose.material.icons.filled.Undo
@@ -12,9 +14,13 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.watertracker.ui.components.*
 import com.example.watertracker.viewmodel.WaterViewModel
+import androidx.compose.foundation.Image
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import com.example.watertracker.R
 
 @Composable
 fun TodayScreen(
@@ -33,6 +39,7 @@ fun TodayScreen(
         modifier = Modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
+            .verticalScroll(rememberScrollState())
             .padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(20.dp)
     ) {
@@ -105,31 +112,38 @@ fun TodayScreen(
                 color = MaterialTheme.colorScheme.onBackground
             )
 
+            data class GlassOption(
+                val iconRes: Int,
+                val iconHeight: androidx.compose.ui.unit.Dp,
+                val description: String,
+                val amount: Int
+            )
+
             val glasses = listOf(
-                "Mała" to glassSizes.small,
-                "Średnia" to glassSizes.medium,
-                "Duża" to glassSizes.large
+                GlassOption(R.drawable.szklanka_mala, 44.dp, "Mała szklanka", glassSizes.small),
+                GlassOption(R.drawable.szklanka_srednia, 58.dp, "Średnia szklanka", glassSizes.medium),
+                GlassOption(R.drawable.szklanka_duza, 74.dp, "Duża szklanka", glassSizes.large)
             )
 
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
-                glasses.forEach { (name, amount) ->
-                    Button(
-                        onClick = {
-                            viewModel.addWater(amount)
-                        },
-                        modifier = Modifier.weight(1f),
+                glasses.forEach { glass ->
+                    FilledTonalButton(
+                        onClick = { viewModel.addWater(glass.amount) },
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(100.dp)
+                            .semantics { contentDescription = "${glass.description}, ${glass.amount} ml" },
                         shape = RoundedCornerShape(14.dp),
-                        contentPadding = PaddingValues(vertical = 14.dp)
+                        contentPadding = PaddingValues(8.dp)
                     ) {
-                        Column(
-                            horizontalAlignment = Alignment.CenterHorizontally
-                        ) {
-                            Text(name)
-                            Text("${amount} ml")
-                        }
+                        Image(
+                            painter = painterResource(glass.iconRes),
+                            contentDescription = null,
+                            modifier = Modifier.height(glass.iconHeight)
+                        )
                     }
                 }
             }

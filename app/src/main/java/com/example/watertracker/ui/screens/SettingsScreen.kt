@@ -1,5 +1,6 @@
 package com.example.watertracker.ui.screens
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -9,8 +10,10 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.watertracker.R
 import com.example.watertracker.ui.components.*
 import com.example.watertracker.viewmodel.WaterViewModel
 
@@ -24,6 +27,7 @@ fun SettingsScreen(
     var remindersEnabled by remember { mutableStateOf(true) }
     var darkModeEnabled by remember { mutableStateOf(false) }
     val glassSizes by viewModel.glassSizes.collectAsStateWithLifecycle()
+    val favoriteGlass by viewModel.favoriteGlass.collectAsStateWithLifecycle()
 
     Column(
         modifier = Modifier
@@ -119,6 +123,89 @@ fun SettingsScreen(
                     )
                 }
             )
+        }
+
+        WaterCard {
+            Text(
+                "Ulubiona szklanka",
+                style = MaterialTheme.typography.titleLarge,
+                color = MaterialTheme.colorScheme.onBackground
+            )
+
+            Text(
+                "Tyle wody zostanie dodane po potrząśnięciu telefonem",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+
+            Spacer(Modifier.height(12.dp))
+
+            var sliderValue by remember(favoriteGlass) {
+                mutableFloatStateOf(favoriteGlass.toFloat())
+            }
+
+            Text(
+                "${sliderValue.toInt()} ml",
+                style = MaterialTheme.typography.headlineMedium,
+                color = MaterialTheme.colorScheme.primary
+            )
+
+            Slider(
+                value = sliderValue,
+                onValueChange = { sliderValue = it },
+                onValueChangeFinished = {
+                    viewModel.updateFavoriteGlass(sliderValue.toInt())
+                },
+                valueRange = 100f..500f,
+                steps = 7
+            )
+
+            Spacer(Modifier.height(8.dp))
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                listOf(
+                    R.drawable.szklanka_mala to glassSizes.small,
+                    R.drawable.szklanka_srednia to glassSizes.medium,
+                    R.drawable.szklanka_duza to glassSizes.large
+                ).forEach { (icon, amount) ->
+                    val selected = favoriteGlass == amount
+
+                    val buttonModifier = Modifier
+                        .weight(1f)
+                        .height(64.dp)
+
+                    if (selected) {
+                        FilledTonalButton(
+                            onClick = { viewModel.updateFavoriteGlass(amount) },
+                            modifier = buttonModifier,
+                            shape = RoundedCornerShape(14.dp),
+                            contentPadding = PaddingValues(6.dp)
+                        ) {
+                            Image(
+                                painter = painterResource(icon),
+                                contentDescription = "Ustaw $amount ml",
+                                modifier = Modifier.fillMaxHeight()
+                            )
+                        }
+                    } else {
+                        OutlinedButton(
+                            onClick = { viewModel.updateFavoriteGlass(amount) },
+                            modifier = buttonModifier,
+                            shape = RoundedCornerShape(14.dp),
+                            contentPadding = PaddingValues(6.dp)
+                        ) {
+                            Image(
+                                painter = painterResource(icon),
+                                contentDescription = "Ustaw $amount ml",
+                                modifier = Modifier.fillMaxHeight()
+                            )
+                        }
+                    }
+                }
+            }
         }
 
         WaterCard {

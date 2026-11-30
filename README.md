@@ -10,4 +10,5 @@ Date | Progress
 9.11 - 15.11| Logic for adding and substracting water
 16.11 - 22.11 | Persist data
 23.11 - 29.11 | Choose glass size + persist dailyGoal
+30.11 - 06.12 | Shaking to add favourite amount of water + icons
 ## Setup Instruction

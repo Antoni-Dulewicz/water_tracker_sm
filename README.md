@@ -11,4 +11,5 @@ Date | Progress
 16.11 - 22.11 | Persist data
 23.11 - 29.11 | Choose glass size + persist dailyGoal
 30.11 - 06.12 | Shaking to add favourite amount of water + icons
+21.12 - 27.12 | Ml value under glasses added and percentage can be more than 100
 ## Setup Instruction

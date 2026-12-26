@@ -33,7 +33,6 @@ fun TodayScreen(
     val consumed = todayEntries.sumOf { it.amount }
 
     val progress = (consumed.toFloat() / dailyGoal)
-        .coerceIn(0f, 1f)
 
     Column(
         modifier = Modifier
@@ -64,7 +63,7 @@ fun TodayScreen(
                 contentAlignment = Alignment.Center
             ) {
                 CircularProgressIndicator(
-                    progress = { progress },
+                    progress = { progress.coerceIn(0f, 1f) },
                     modifier = Modifier.size(165.dp),
                     strokeWidth = 13.dp,
                     color = MaterialTheme.colorScheme.primary,
@@ -134,16 +133,29 @@ fun TodayScreen(
                         onClick = { viewModel.addWater(glass.amount) },
                         modifier = Modifier
                             .weight(1f)
-                            .height(100.dp)
+                            .height(130.dp)
                             .semantics { contentDescription = "${glass.description}, ${glass.amount} ml" },
                         shape = RoundedCornerShape(14.dp),
                         contentPadding = PaddingValues(8.dp)
                     ) {
-                        Image(
-                            painter = painterResource(glass.iconRes),
-                            contentDescription = null,
-                            modifier = Modifier.height(glass.iconHeight)
-                        )
+                        Column(
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.Center
+                        ) {
+                            Image(
+                                painter = painterResource(glass.iconRes),
+                                contentDescription = null,
+                                modifier = Modifier.height(glass.iconHeight)
+                            )
+
+                            Spacer(Modifier.height(4.dp))
+
+                            Text(
+                                text = "${glass.amount} ml",
+                                style = MaterialTheme.typography.labelMedium,
+                                color = MaterialTheme.colorScheme.onSecondaryContainer
+                            )
+                        }
                     }
                 }
             }
@@ -195,7 +207,7 @@ fun TodayScreen(
             Spacer(Modifier.height(8.dp))
 
             LinearProgressIndicator(
-                progress = { progress },
+                progress = { progress.coerceIn(0f, 1f) },
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(8.dp),
